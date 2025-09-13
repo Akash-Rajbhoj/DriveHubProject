@@ -1,43 +1,43 @@
 package com.DriveHub.DriveHub.Entity;
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "residents")
-@Getter @Setter
+@Table(name = "resident")
 @NoArgsConstructor @AllArgsConstructor @Builder
+@Setter @Getter
 public class Resident {
-
+    @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
+
     private String name;
 
     private String lname;
 
-    @NotBlank
     private String flatNo;
 
-    @NotBlank
     private String phoneNumber;
 
-    @Email
     private String email;
 
     @Enumerated(EnumType.STRING)
     private ResidentType residentType;
 
     @OneToMany(mappedBy = "resident", cascade = CascadeType.ALL, orphanRemoval = true)
+    @JsonBackReference
     private List<Vehicle> vehicleList = new ArrayList<>();
 public enum ResidentType
     {
         TENANT,
         OWNER
     }
+
+
 }
